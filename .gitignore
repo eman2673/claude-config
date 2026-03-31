@@ -1,0 +1,17 @@
+# Auto-generated / transient — do not track
+projects/
+sessions/
+backups/
+shell-snapshots/
+session-env/
+plans/
+ide/
+remote/
+telemetry/
+plugins/
+
+# Sensitive
+remote-settings.json
+
+# OS
+.DS_Store
