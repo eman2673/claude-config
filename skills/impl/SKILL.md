@@ -57,9 +57,13 @@ actual breakage rather than routine confirmation.
 
 ## Phase 0: Requirements Extraction
 
-Before any agent runs, the orchestrator extracts a factual requirements brief from the
-source material (ticket, PR comments, user description). This is a **you** task — not
-delegated to a subagent.
+Before any agent runs, clean up tmp files from any previous run:
+```bash
+rm -f /tmp/impl-requirements.md /tmp/impl-plan.md /tmp/impl-complexity.txt
+```
+
+The orchestrator then extracts a factual requirements brief from the source material
+(ticket, PR comments, user description). This is a **you** task — not delegated to a subagent.
 
 1. If an issue key was provided, fetch the ticket using the `/linear` skill
 2. If a PR number or branch with a PR was provided, fetch review comments using `/github`
