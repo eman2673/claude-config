@@ -85,14 +85,16 @@ This brief is passed verbatim to both the researcher and the critic.
 
 ## Phase 1: Branch Setup
 
-Ensure we're on a feature branch before any code-touching phase begins.
+Always create a new feature branch from `main` before any code-touching phase begins.
+Only skip branch creation if the user has **explicitly instructed** you to stay on the
+current branch.
 
-1. Check current branch:
+1. Ensure `main` is up to date:
    ```bash
-   git branch --show-current
+   git fetch origin main
+   git checkout main && git pull origin main
    ```
-2. If already on a non-`main` branch, proceed — assume it's intentional.
-3. If on `main`, create a feature branch:
+2. Create a feature branch:
    - Determine the branch prefix: use `$IDENTITY` if set, otherwise `claude`
    - Determine the branch suffix: use the issue key if provided (e.g. `BOOM-123`),
      otherwise derive a brief snake_case description from the task (e.g. `fix_network_bottleneck`)
@@ -120,6 +122,12 @@ directly via `AskUserQuestion` — the orchestrator does not mediate.
 
 The orchestrator does NOT interact with the user during this phase — the researcher
 owns that conversation. Just wait for the final plan.
+
+**This is a user-collaborative phase. Never answer on behalf of the user.** If the
+researcher asks the user a question, stop and wait for the user's actual response.
+Do not infer, assume, or fabricate answers. In all other (automated) phases, the
+orchestrator may give agents general direction without waiting for the user — but
+must never speak as if it were the user.
 
 ### Part B: Critic Review Loop (Automated)
 
